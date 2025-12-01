@@ -1,0 +1,146 @@
+/* Import fonts FIRST - before @tailwind directives */
+@import url('https://api.fontshare.com/v2/css?f[]=neue-montreal@400,500,600,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* LIGHT MODE */
+    --color-background: #FFFFFF;
+    --color-background-alt: #FAF9F8;
+    --color-text-primary: #1E1E1E;
+    --color-text-secondary: #5A5A5A;
+    --color-text-muted: #8F7F70;
+    --color-accent: #E5C8B2;
+    --color-accent-dark: #D2AF9B;
+    --color-neutral-light: #F2F2F2;
+    --color-neutral-mid: #C9C9C9;
+    --color-border: #E6E4E2;
+    --color-surface: #FFFFFF;
+  }
+
+  .dark {
+    /* DARK MODE */
+    --color-background: #121212;
+    --color-background-alt: #1A1A1A;
+    --color-surface: #1E1E1E;
+    --color-text-primary: #F5F5F5;
+    --color-text-secondary: #D7D7D7;
+    --color-text-muted: #8F7F70;
+    --color-accent: #E5C8B2;
+    --color-accent-dark: #F0D6C6;
+    --color-neutral-light: #B8AFA8;
+    --color-neutral-mid: #6D6D6D;
+    --color-border: #2A2A2A;
+  }
+
+  body {
+    font-family: 'Neue Montreal', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Neue Montreal', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  * {
+    transition-property: color, background-color, border-color, opacity, transform;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 280ms;
+  }
+
+  body {
+    @apply bg-background text-text-primary;
+  }
+}
+
+@layer utilities {
+  .bg-editorial-gradient {
+    background: 
+      linear-gradient(135deg, var(--color-background) 0%, var(--color-background-alt) 100%);
+  }
+
+  .bg-editorial-gradient-alt {
+    background: 
+      radial-gradient(ellipse at top right, rgba(229, 200, 178, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom left, rgba(229, 200, 178, 0.06) 0%, transparent 50%),
+      var(--color-background);
+  }
+
+  .surface-glass {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0.01) 100%);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--color-border);
+  }
+
+  .dark .surface-glass {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+  }
+
+  .editorial-underline {
+    position: relative;
+    display: inline-block;
+  }
+
+  .editorial-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .editorial-underline:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) translateX(0px); }
+  33% { transform: translateY(-12px) translateX(8px); }
+  66% { transform: translateY(8px) translateX(-8px); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 800ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 600ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 500ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-float {
+  animation: float 8s ease-in-out infinite;
+}
